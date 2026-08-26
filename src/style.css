@@ -1,0 +1,995 @@
+/* =========================================================
+   COMANDOS AZULES — TODO APP
+   Millonarios FC inspired interface
+   ========================================================= */
+
+:root {
+    --azul-oscuro: #03142d;
+    --azul-profundo: #061d3f;
+    --azul: #0066ff;
+    --azul-claro: #2388ff;
+    --azul-brillo: #4da3ff;
+    --dorado: #d8ad4c;
+    --blanco: #f5f8ff;
+    --gris: #9baac1;
+    --gris-claro: #cbd6e7;
+    --rojo: #e05252;
+
+    --border: rgba(62, 145, 255, 0.30);
+    --glass: rgba(5, 28, 61, 0.82);
+
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(0, 102, 255, 0.35),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(106, 135, 176, 0.22),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #020b1b 0%,
+            #03142d 45%,
+            #061d3f 100%
+        );
+
+    color: var(--blanco);
+    font-size: 14px;
+    line-height: 1.4;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(2, 11, 27, 0.68),
+            rgba(3, 20, 45, 0.78)
+        ),
+        url("./assets/img/millos.png");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    filter: blur(3px);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    font-size: 100%;
+    font-family: inherit;
+    font-weight: inherit;
+    color: inherit;
+
+    appearance: none;
+}
+
+
+/* =========================================================
+   TODO APP
+   ========================================================= */
+
+.todoapp {
+    position: relative;
+    z-index: 1;
+
+    width: min(900px, calc(100% - 32px));
+    margin: 110px auto 60px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 36, 76, 0.94),
+            rgba(2, 17, 38, 0.96)
+        );
+
+    border: 1px solid rgba(46, 137, 255, 0.35);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(0, 87, 255, 0.12);
+
+    overflow: hidden;
+
+    backdrop-filter: blur(15px);
+}
+
+
+/* brillo superior */
+
+.todoapp::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--azul),
+            var(--dorado),
+            var(--azul),
+            transparent
+        );
+
+    z-index: 10;
+}
+
+
+/* decoración inferior */
+
+.todoapp::after {
+    content: 'COMANDOS AZULES  •  MILLONARIOS FC  •  BOGOTÁ';
+
+    display: block;
+
+    padding: 28px 20px;
+
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.42);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    position: relative;
+
+    padding: 48px 42px 35px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0, 102, 255, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(0, 63, 145, 0.32),
+            transparent
+        );
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* pequeño detalle dorado */
+
+.header::before {
+    content: '★';
+
+    position: absolute;
+
+    top: 22px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--dorado);
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+.todoapp h1 {
+    position: relative;
+
+    width: auto;
+
+    margin: 0 0 25px;
+
+    font-size: clamp(38px, 7vw, 64px);
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(0, 110, 255, 0.25);
+}
+
+.todoapp h1::after {
+    content: 'Hasta la calvera';
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 11px;
+
+    letter-spacing: 6px;
+
+    color: var(--dorado);
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   NUEVA TAREA
+   ========================================================= */
+
+.new-todo,
+.edit {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 17px 20px;
+
+    border: 1px solid rgba(80, 160, 255, 0.3);
+
+    border-radius: 10px;
+
+    background: rgba(0, 12, 30, 0.72);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-family: inherit;
+
+    font-weight: 400;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.new-todo {
+    padding: 18px 20px;
+
+    background: rgba(0, 10, 25, 0.75);
+
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.new-todo::placeholder {
+    color: rgba(218, 229, 245, 0.42);
+}
+
+.new-todo:focus {
+    border-color: var(--azul);
+
+    background: rgba(2, 20, 45, 0.9);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 102, 255, 0.12),
+        0 0 30px rgba(0, 102, 255, 0.12);
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.main {
+    position: relative;
+
+    z-index: 2;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(3, 20, 43, 0.7),
+            rgba(2, 15, 32, 0.82)
+        );
+}
+
+
+/* =========================================================
+   TOGGLE ALL
+   ========================================================= */
+
+.toggle-all {
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+    position: absolute;
+
+    right: 100%;
+    bottom: 100%;
+}
+
+.toggle-all + label {
+    display: block;
+
+    padding: 18px 25px;
+
+    color: var(--gris);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.toggle-all + label:hover {
+    color: white;
+
+    background: rgba(0, 102, 255, 0.07);
+}
+
+.toggle-all:checked + label {
+    color: var(--azul-brillo);
+}
+
+
+/* =========================================================
+   LISTA
+   ========================================================= */
+
+.todo-list {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* =========================================================
+   ITEM
+   ========================================================= */
+
+.todo-list li {
+    position: relative;
+
+    min-height: 70px;
+
+    font-size: 18px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    background: rgba(4, 23, 48, 0.38);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.todo-list li:last-child {
+    border-bottom: none;
+}
+
+.todo-list li:hover {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 102, 255, 0.13),
+            rgba(0, 102, 255, 0.03)
+        );
+}
+
+
+/* línea azul lateral */
+
+.todo-list li::before {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 3px;
+
+    background: transparent;
+
+    transition: background 0.2s ease;
+}
+
+.todo-list li:hover::before {
+    background: var(--azul);
+}
+
+.todo-list li.completed::before {
+    background: var(--dorado);
+}
+
+
+/* =========================================================
+   VIEW
+   ========================================================= */
+
+.todo-list li .view {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 70px;
+}
+
+
+/* =========================================================
+   CHECKBOX
+   ========================================================= */
+
+.todo-list li .toggle {
+    position: absolute;
+
+    left: 20px;
+
+    width: 27px;
+    height: 27px;
+
+    margin: 0;
+
+    opacity: 1;
+
+    appearance: none;
+
+    border: 2px solid rgba(128, 173, 225, 0.75);
+
+    border-radius: 7px;
+
+    background: rgba(0, 18, 40, 0.7);
+
+    cursor: pointer;
+
+    transition:
+        all 0.2s ease;
+}
+
+.todo-list li .toggle:hover {
+    border-color: var(--azul-brillo);
+
+    box-shadow:
+        0 0 15px rgba(0, 102, 255, 0.25);
+}
+
+.todo-list li .toggle:checked {
+    border-color: var(--azul);
+
+    background:
+        linear-gradient(
+            135deg,
+            #0066ff,
+            #248aff
+        );
+
+    box-shadow:
+        0 0 15px rgba(0, 102, 255, 0.25);
+}
+
+.todo-list li .toggle:checked::after {
+    content: '✓';
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -54%);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.todo-list li label {
+    display: block;
+
+    width: 100%;
+
+    padding: 20px 65px 20px 70px;
+
+    line-height: 1.25;
+
+    color: #e9f1ff;
+
+    font-weight: 500;
+
+    word-break: break-word;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        opacity 0.25s ease;
+}
+
+
+/* =========================================================
+   COMPLETED
+   ========================================================= */
+
+.todo-list li.completed {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(216, 173, 76, 0.05),
+            rgba(3, 20, 43, 0.3)
+        );
+}
+
+.todo-list li.completed label {
+    color: #71819a;
+
+    text-decoration: line-through;
+
+    text-decoration-color: var(--dorado);
+
+    text-decoration-thickness: 2px;
+
+    opacity: 0.7;
+}
+
+
+/* =========================================================
+   BOTÓN ELIMINAR
+   ========================================================= */
+
+.todo-list li .destroy {
+    position: absolute;
+
+    top: 50%;
+    right: 18px;
+
+    width: 35px;
+    height: 35px;
+
+    transform: translateY(-50%);
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    color: rgba(255, 255, 255, 0.35);
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.todo-list li:hover .destroy {
+    opacity: 1;
+}
+
+.todo-list li .destroy::after {
+    content: '×';
+
+    display: block;
+
+    font-size: 27px;
+
+    line-height: 32px;
+
+    font-weight: 300;
+}
+
+.todo-list li .destroy:hover {
+    color: #ff7777;
+
+    background: rgba(224, 82, 82, 0.10);
+
+    border-color: rgba(224, 82, 82, 0.25);
+}
+
+
+/* =========================================================
+   EDIT
+   ========================================================= */
+
+.todo-list li .edit {
+    display: none;
+
+    width: calc(100% - 40px);
+
+    margin: 10px 20px;
+
+    padding: 12px 15px;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    position: relative;
+
+    min-height: 80px;
+
+    height: auto;
+
+    padding: 18px 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(3, 21, 45, 0.95),
+            rgba(2, 13, 29, 0.98)
+        );
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CONTADOR
+   ========================================================= */
+
+.todo-count {
+    flex-shrink: 0;
+
+    color: var(--gris);
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+.todo-count strong {
+    color: var(--azul-brillo);
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    margin-right: 5px;
+}
+
+
+/* =========================================================
+   FILTROS
+   ========================================================= */
+
+.filters {
+    position: static;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+
+    flex: 1;
+}
+
+.filters li {
+    display: block;
+}
+
+.filters li a {
+    display: block;
+
+    padding: 8px 12px;
+
+    margin: 0;
+
+    color: #8fa2bd;
+
+    text-decoration: none;
+
+    border: 1px solid transparent;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.filters li a:hover {
+    color: white;
+
+    background: rgba(0, 102, 255, 0.08);
+
+    border-color: rgba(0, 102, 255, 0.2);
+}
+
+.filters li a.selected {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 102, 255, 0.35),
+            rgba(0, 75, 180, 0.25)
+        );
+
+    border-color: rgba(0, 130, 255, 0.45);
+
+    box-shadow:
+        0 0 20px rgba(0, 102, 255, 0.10);
+}
+
+
+/* =========================================================
+   BORRAR COMPLETADOS
+   ========================================================= */
+
+.clear-completed {
+    flex-shrink: 0;
+
+    padding: 9px 13px;
+
+    color: #d77d7d;
+
+    border: 1px solid rgba(224, 82, 82, 0.25);
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.clear-completed:hover {
+    color: #ff9c9c;
+
+    background: rgba(224, 82, 82, 0.10);
+
+    border-color: rgba(224, 82, 82, 0.45);
+}
+
+
+/* =========================================================
+   ELEMENTOS OCULTOS
+   ========================================================= */
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .todoapp {
+        width: calc(100% - 20px);
+
+        margin-top: 70px;
+
+        border-radius: 14px;
+    }
+
+    .header {
+        padding: 42px 20px 25px;
+    }
+
+    .todoapp h1 {
+        font-size: 38px;
+
+        letter-spacing: 2px;
+    }
+
+    .todoapp h1::after {
+        font-size: 9px;
+
+        letter-spacing: 3px;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        padding: 18px 12px;
+    }
+
+    .todo-count {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .filters {
+        order: 2;
+
+        flex: none;
+    }
+
+    .clear-completed {
+        order: 3;
+    }
+
+    .todo-list li label {
+        padding-left: 65px;
+
+        padding-right: 55px;
+
+        font-size: 17px;
+    }
+
+    .todo-list li .toggle {
+        left: 18px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .todoapp {
+        width: calc(100% - 12px);
+
+        margin-top: 45px;
+    }
+
+    .header {
+        padding: 35px 15px 20px;
+    }
+
+    .todoapp h1 {
+        font-size: 31px;
+    }
+
+    .todoapp h1::after {
+        letter-spacing: 2px;
+    }
+
+    .new-todo {
+        font-size: 15px;
+    }
+
+    .filters {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .filters li a {
+        padding: 7px 8px;
+
+        font-size: 10px;
+    }
+
+    .clear-completed {
+        font-size: 10px;
+    }
+
+    .todoapp::after {
+        font-size: 8px;
+
+        letter-spacing: 2px;
+    }
+}
